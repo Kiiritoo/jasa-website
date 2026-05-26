@@ -1,0 +1,196 @@
+/* PricingSection.module.css */
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+  margin-bottom: 4rem;
+}
+
+.title { max-width: 520px; }
+.desc  { max-width: 480px; }
+
+/* Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+/* Card */
+.card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.4);
+}
+
+/* Featured */
+.featured {
+  border-color: rgba(124,92,252,0.5);
+  background: linear-gradient(160deg, rgba(124,92,252,0.1) 0%, rgba(34,211,238,0.05) 100%);
+  box-shadow: 0 0 0 1px rgba(124,92,252,0.2), 0 20px 60px rgba(124,92,252,0.12);
+  transform: scale(1.02);
+}
+
+.featured:hover {
+  transform: scale(1.02) translateY(-6px);
+  box-shadow: 0 0 0 1px rgba(124,92,252,0.4), 0 28px 70px rgba(124,92,252,0.2);
+}
+
+/* Dark */
+.card--dark {
+  background: rgba(255,255,255,0.02);
+}
+
+/* Popular Badge */
+.popularBadge {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  background: var(--gradient-primary);
+  color: white;
+  padding: 0.35rem 1.1rem;
+  border-radius: var(--radius-full);
+  box-shadow: 0 4px 16px rgba(124,92,252,0.4);
+}
+
+/* Plan Top */
+.planTop { display: flex; flex-direction: column; gap: 0.35rem; }
+
+.planName {
+  font-family: var(--font-syne, 'Syne', sans-serif);
+  font-size: 1.375rem;
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+.planTagline {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+/* Price */
+.priceBlock {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.pricePrefix {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  align-self: flex-start;
+  margin-top: 6px;
+}
+
+.price {
+  font-family: var(--font-syne, 'Syne', sans-serif);
+  font-size: 3rem;
+  font-weight: 800;
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+
+.priceCustom {
+  font-family: var(--font-syne, 'Syne', sans-serif);
+  font-size: 2.25rem;
+  font-weight: 800;
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+
+.priceUnit {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  align-self: flex-end;
+  margin-bottom: 4px;
+}
+
+.priceDuration {
+  width: 100%;
+  font-size: 0.8rem;
+  color: var(--color-text-subtle);
+  margin-top: -0.5rem;
+}
+
+/* Divider */
+.divider {
+  height: 1px;
+  background: var(--color-border);
+}
+
+/* Feature List */
+.featureList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  list-style: none;
+  flex: 1;
+}
+
+.featureItem {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.excluded {
+  opacity: 0.4;
+  text-decoration: line-through;
+  text-decoration-color: var(--color-text-subtle);
+}
+
+.checkIcon { color: var(--color-primary-light); flex-shrink: 0; }
+.crossIcon { color: var(--color-text-subtle); flex-shrink: 0; }
+
+/* Button */
+.planBtn { width: 100%; margin-top: 0.5rem; }
+
+/* Note */
+.note {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .grid { grid-template-columns: 1fr; max-width: 480px; margin-inline: auto; }
+  .featured { transform: scale(1); }
+  .featured:hover { transform: translateY(-6px); }
+}
+
+@media (min-width: 640px) and (max-width: 1024px) {
+  .grid { grid-template-columns: repeat(2, 1fr); max-width: none; }
+  .card--dark { grid-column: 1 / -1; }
+}

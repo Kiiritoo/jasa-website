@@ -1,0 +1,124 @@
+/* ProcessSection.module.css */
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+  margin-bottom: 4rem;
+}
+
+.title { max-width: 560px; }
+.desc  { max-width: 500px; }
+
+/* Timeline */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+/* Step */
+.step {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 1.5rem;
+  position: relative;
+  padding-bottom: 1.5rem;
+}
+
+/* Connector */
+.connector {
+  position: absolute;
+  left: 39px;
+  top: 52px;
+  width: 2px;
+  bottom: 0;
+  background: linear-gradient(to bottom, rgba(124,92,252,0.4) 0%, rgba(124,92,252,0.05) 100%);
+  z-index: 0;
+}
+
+/* Left — Number */
+.stepLeft {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 1.25rem;
+  position: relative;
+  z-index: 1;
+}
+
+.numBubble {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-glow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-syne, 'Syne', sans-serif);
+  font-size: 0.875rem;
+  font-weight: 800;
+  background: var(--gradient-primary);
+  color: white;
+  box-shadow: 0 0 20px rgba(124,92,252,0.3);
+  flex-shrink: 0;
+}
+
+/* Card */
+.stepCard {
+  padding: 1.5rem;
+}
+
+.stepHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.iconWrap {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: rgba(124,92,252,0.1);
+  color: var(--color-primary-light);
+  border: 1px solid rgba(124,92,252,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.duration {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  padding: 0.3rem 0.7rem;
+}
+
+.stepTitle {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--color-text);
+}
+
+.stepDesc { line-height: 1.7; }
+
+/* Responsive */
+@media (max-width: 640px) {
+  .step { grid-template-columns: 56px 1fr; gap: 1rem; }
+  .connector { left: 27px; }
+  .numBubble { width: 40px; height: 40px; font-size: 0.75rem; }
+}
