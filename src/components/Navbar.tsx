@@ -28,7 +28,7 @@ export default function Navbar() {
     <header className={`${styles.header} ${scrolled ? styles.scrolled : ''}`}>
       <nav className={`${styles.nav} container`}>
         {/* Logo */}
-        <Link href="/" className={styles.logo} aria-label="Nexora Studio — Beranda">
+        <Link href="/" className={styles.logo} aria-label="SkalaUp — Beranda">
           <span className={styles.logoIcon} aria-hidden="true">
             <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
               <rect width="28" height="28" rx="8" fill="url(#logoGrad)" />
@@ -43,7 +43,7 @@ export default function Navbar() {
             </svg>
           </span>
           <span className={styles.logoText}>
-            Nexora<span className={styles.logoAccent}>Studio</span>
+            Skala<span className={styles.logoAccent}>Up</span>
           </span>
         </Link>
 

@@ -17,33 +17,33 @@ const syne = Syne({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Nexora Studio — Jasa Pembuatan Website Modern',
-    template: '%s | Nexora Studio',
+    default: 'SkalaUp — Jasa Pembuatan Website Modern',
+    template: '%s | SkalaUp',
   },
   description:
-    'Nexora Studio adalah studio digital premium yang menghadirkan website berkualitas tinggi, modern, dan berdampak untuk bisnis Anda. Desain elegan, performa optimal, pengiriman tepat waktu.',
+    'SkalaUp adalah studio digital premium yang menghadirkan website berkualitas tinggi, modern, dan berdampak untuk bisnis Anda. Desain elegan, performa optimal, pengiriman tepat waktu.',
   keywords: [
     'jasa pembuatan website',
     'web developer indonesia',
     'website profesional',
     'desain website modern',
     'next.js developer',
-    'nexora studio',
+    'skalaup',
   ],
-  authors: [{ name: 'Nexora Studio' }],
-  creator: 'Nexora Studio',
+  authors: [{ name: 'SkalaUp' }],
+  creator: 'SkalaUp',
   openGraph: {
     type: 'website',
     locale: 'id_ID',
-    url: 'https://nexorastudio.id',
-    siteName: 'Nexora Studio',
-    title: 'Nexora Studio — Jasa Pembuatan Website Modern',
+    url: 'https://skalaup.id',
+    siteName: 'SkalaUp',
+    title: 'SkalaUp — Jasa Pembuatan Website Modern',
     description:
       'Studio digital premium yang menghadirkan website berkualitas tinggi untuk bisnis Anda.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Nexora Studio — Jasa Pembuatan Website Modern',
+    title: 'SkalaUp — Jasa Pembuatan Website Modern',
     description:
       'Studio digital premium yang menghadirkan website berkualitas tinggi untuk bisnis Anda.',
   },

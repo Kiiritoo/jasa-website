@@ -1,72 +1,14 @@
 import styles from './PricingSection.module.css'
+import { createServerClient } from '@/lib/supabase/server'
 
-const PLANS = [
-  {
-    name: 'Starter',
-    tagline: 'Untuk bisnis baru yang butuh kehadiran online',
-    price: '1-2,5',
-    unit: 'juta',
-    duration: 'sekali bayar',
-    features: [
-      { text: 'Website 5 halaman', included: true },
-      { text: 'Desain custom (template based)', included: true },
-      { text: 'Responsive mobile', included: true },
-      { text: 'SEO basic on-page', included: true },
-      { text: 'Form kontak', included: true },
-      { text: 'Domain + Hosting 1 tahun', included: true },
-      { text: 'CMS / Admin panel', included: false },
-      { text: 'Integrasi API eksternal', included: false },
-      { text: 'Revisi unlimited', included: false },
-    ],
-    cta: 'Pilih Starter',
-    featured: false,
-    color: 'default',
-  },
-  {
-    name: 'Professional',
-    tagline: 'Solusi lengkap untuk bisnis yang serius tumbuh',
-    price: '5',
-    unit: 'juta',
-    duration: 'sekali bayar',
-    features: [
-      { text: 'Website hingga 15 halaman', included: true },
-      { text: 'Desain custom 100% original', included: true },
-      { text: 'Responsive semua device', included: true },
-      { text: 'SEO full optimization', included: true },
-      { text: 'Form + Live Chat integration', included: true },
-      { text: 'Domain + Hosting 1 tahun', included: true },
-      { text: 'CMS / Admin panel', included: true },
-      { text: 'Integrasi 1 API eksternal', included: true },
-      { text: 'Revisi unlimited (30 hari)', included: true },
-    ],
-    cta: 'Pilih Professional',
-    featured: true,
-    color: 'gradient',
-  },
-  {
-    name: 'Enterprise',
-    tagline: 'Untuk kebutuhan kompleks & skala besar',
-    price: 'Custom',
-    unit: '',
-    duration: 'diskusi bersama',
-    features: [
-      { text: 'Halaman & fitur unlimited', included: true },
-      { text: 'Desain sistem yang komprehensif', included: true },
-      { text: 'Web App / SaaS development', included: true },
-      { text: 'SEO + Performance audit', included: true },
-      { text: 'Integrasi API & third-party unlimited', included: true },
-      { text: 'Custom CMS & dashboard', included: true },
-      { text: 'Dedicated project manager', included: true },
-      { text: 'Support & maintenance 6 bulan', included: true },
-      { text: 'SLA & priority response', included: true },
-    ],
-    cta: 'Hubungi Kami',
-    featured: false,
-    color: 'dark',
-  },
-]
+export default async function PricingSection() {
+  const supabase = createServerClient()
+  const { data: plans } = await supabase
+    .from('pricing_plans')
+    .select('*')
+    .eq('active', true)
+    .order('order_index')
 
-export default function PricingSection() {
   return (
     <section className="section" id="harga" aria-labelledby="pricing-heading">
       <div className="container">
@@ -82,13 +24,13 @@ export default function PricingSection() {
         </div>
 
         <div className={styles.grid} role="list">
-          {PLANS.map((plan, i) => (
+          {plans?.map((plan) => (
             <div
-              key={i}
-              className={`${styles.card} ${plan.featured ? styles.featured : ''} ${styles[`card--${plan.color}`]}`}
+              key={plan.id}
+              className={`${styles.card} ${plan.is_featured ? styles.featured : ''} ${styles[`card--${plan.color}`]}`}
               role="listitem"
             >
-              {plan.featured && (
+              {plan.is_featured && (
                 <div className={styles.popularBadge} aria-label="Paket terpopuler">
                   ✦ Paling Populer
                 </div>
@@ -115,7 +57,7 @@ export default function PricingSection() {
               <div className={styles.divider} aria-hidden="true" />
 
               <ul className={styles.featureList} aria-label={`Fitur paket ${plan.name}`}>
-                {plan.features.map((f, j) => (
+                {plan.features.map((f: { text: string; included: boolean }, j: number) => (
                   <li key={j} className={`${styles.featureItem} ${!f.included ? styles.excluded : ''}`}>
                     {f.included ? (
                       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={styles.checkIcon} aria-hidden="true">
@@ -133,7 +75,7 @@ export default function PricingSection() {
 
               <a
                 href="#kontak"
-                className={`btn btn-lg ${plan.featured ? 'btn-primary' : 'btn-secondary'} ${styles.planBtn}`}
+                className={`btn btn-lg ${plan.is_featured ? 'btn-primary' : 'btn-secondary'} ${styles.planBtn}`}
                 id={`pricing-cta-${plan.name.toLowerCase()}`}
               >
                 {plan.cta}

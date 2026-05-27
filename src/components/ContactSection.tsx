@@ -1,7 +1,8 @@
 'use client'
 
-import { useState, useRef, FormEvent } from 'react'
+import { useState, useRef, useActionState, useEffect } from 'react'
 import styles from './ContactSection.module.css'
+import { submitContact } from '@/app/actions/contact'
 
 const CONTACT_METHODS = [
   {
@@ -23,8 +24,8 @@ const CONTACT_METHODS = [
       </svg>
     ),
     label: 'Email',
-    value: 'halo@nexorastudio.id',
-    href: 'mailto:halo@nexorastudio.id',
+    value: 'halo@skalaup.id',
+    href: 'mailto:halo@skalaup.id',
     color: 'var(--color-primary-light)',
   },
   {
@@ -36,8 +37,8 @@ const CONTACT_METHODS = [
       </svg>
     ),
     label: 'Instagram',
-    value: '@nexorastudio',
-    href: 'https://instagram.com/nexorastudio',
+    value: '@skalaup',
+    href: 'https://instagram.com/skalaup',
     color: '#E1306C',
   },
 ]
@@ -50,43 +51,26 @@ const BUDGET_OPTIONS = [
   'Belum tahu / Diskusi dulu',
 ]
 
-type FormState = {
-  name: string
-  email: string
-  phone: string
-  service: string
-  budget: string
-  message: string
+const initialState = {
+  success: false,
+  message: '',
 }
 
-type Status = 'idle' | 'loading' | 'success' | 'error'
-
 export default function ContactSection() {
-  const [form, setForm] = useState<FormState>({
-    name: '',
-    email: '',
-    phone: '',
-    service: '',
-    budget: '',
-    message: '',
-  })
-  const [status, setStatus] = useState<Status>('idle')
+  const [budget, setBudget] = useState('')
+  const [state, formAction, pending] = useActionState(submitContact, initialState)
   const formRef = useRef<HTMLFormElement>(null)
+  
+  // Local state to toggle back to form after success
+  const [showSuccess, setShowSuccess] = useState(false)
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
-  ) => {
-    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }))
-  }
-
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault()
-    setStatus('loading')
-    // Simulate async submit (replace with real API call)
-    await new Promise((resolve) => setTimeout(resolve, 1500))
-    setStatus('success')
-    setForm({ name: '', email: '', phone: '', service: '', budget: '', message: '' })
-  }
+  useEffect(() => {
+    if (state?.success) {
+      setShowSuccess(true)
+      if (formRef.current) formRef.current.reset()
+      setBudget('')
+    }
+  }, [state])
 
   return (
     <section className="section" id="kontak" aria-labelledby="contact-heading">
@@ -153,7 +137,7 @@ export default function ContactSection() {
 
           {/* Right — Form */}
           <div className={styles.formWrap}>
-            {status === 'success' ? (
+            {showSuccess ? (
               <div className={styles.successState} role="alert">
                 <div className={styles.successIcon} aria-hidden="true">
                   <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -165,15 +149,15 @@ export default function ContactSection() {
                 <p className="text-muted">
                   Terima kasih! Kami akan menghubungi Anda dalam 24 jam. Cek WhatsApp atau email Anda.
                 </p>
-                <button className="btn btn-secondary" onClick={() => setStatus('idle')}>
+                <button className="btn btn-secondary" onClick={() => setShowSuccess(false)}>
                   Kirim Pesan Lain
                 </button>
               </div>
             ) : (
               <form
                 ref={formRef}
+                action={formAction}
                 className={styles.form}
-                onSubmit={handleSubmit}
                 noValidate
                 aria-label="Form konsultasi proyek"
               >
@@ -186,8 +170,6 @@ export default function ContactSection() {
                       type="text"
                       className={styles.input}
                       placeholder="John Doe"
-                      value={form.name}
-                      onChange={handleChange}
                       required
                       autoComplete="name"
                     />
@@ -200,8 +182,6 @@ export default function ContactSection() {
                       type="email"
                       className={styles.input}
                       placeholder="john@company.com"
-                      value={form.email}
-                      onChange={handleChange}
                       required
                       autoComplete="email"
                     />
@@ -217,8 +197,6 @@ export default function ContactSection() {
                       type="tel"
                       className={styles.input}
                       placeholder="+62 812-xxxx-xxxx"
-                      value={form.phone}
-                      onChange={handleChange}
                       autoComplete="tel"
                     />
                   </div>
@@ -228,8 +206,6 @@ export default function ContactSection() {
                       id="contact-service"
                       name="service"
                       className={styles.input}
-                      value={form.service}
-                      onChange={handleChange}
                       required
                     >
                       <option value="">Pilih layanan...</option>
@@ -247,13 +223,13 @@ export default function ContactSection() {
                   <label className={styles.label}>Estimasi Budget</label>
                   <div className={styles.budgetGrid} role="group" aria-label="Pilihan budget">
                     {BUDGET_OPTIONS.map((opt) => (
-                      <label key={opt} className={`${styles.budgetOption} ${form.budget === opt ? styles.budgetSelected : ''}`}>
+                      <label key={opt} className={`${styles.budgetOption} ${budget === opt ? styles.budgetSelected : ''}`}>
                         <input
                           type="radio"
                           name="budget"
                           value={opt}
-                          checked={form.budget === opt}
-                          onChange={handleChange}
+                          checked={budget === opt}
+                          onChange={(e) => setBudget(e.target.value)}
                           className={styles.srOnly}
                         />
                         {opt}
@@ -269,20 +245,22 @@ export default function ContactSection() {
                     name="message"
                     className={`${styles.input} ${styles.textarea}`}
                     placeholder="Deskripsikan kebutuhan, tujuan, referensi desain, atau pertanyaan Anda..."
-                    value={form.message}
-                    onChange={handleChange}
                     required
                     rows={5}
                   />
                 </div>
 
+                {state?.message && !state?.success && (
+                  <p style={{ color: '#ef4444', fontSize: '0.875rem' }}>{state.message}</p>
+                )}
+
                 <button
                   type="submit"
                   className={`btn btn-primary btn-lg ${styles.submitBtn}`}
-                  disabled={status === 'loading'}
+                  disabled={pending}
                   id="contact-submit-btn"
                 >
-                  {status === 'loading' ? (
+                  {pending ? (
                     <>
                       <svg className={styles.spinner} width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
                         <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />

@@ -1,55 +1,5 @@
 import styles from './TestimonialsSection.module.css'
-
-const TESTIMONIALS = [
-  {
-    name: 'Budi Santoso',
-    role: 'CEO, Arkana Property',
-    avatar: 'BS',
-    avatarColor: '#7c5cfc',
-    rating: 5,
-    text: 'Landing page yang dibuat Nexora Studio benar-benar luar biasa. Dalam 2 minggu pertama, leads kami naik 180%. Desainnya premium, loadingnya cepat, dan tim sangat responsif dalam setiap revisi.',
-  },
-  {
-    name: 'Sari Indrawati',
-    role: 'Founder, Ruang Kopi',
-    avatar: 'SI',
-    avatarColor: '#22d3ee',
-    rating: 5,
-    text: 'Saya sangat puas dengan hasilnya. Website brand kopi kami sekarang terlihat sekelas brand internasional. Prosesnya transparan, komunikasinya jelas, dan deliverynya tepat waktu. Recommended banget!',
-  },
-  {
-    name: 'Dr. Ahmad Fauzi',
-    role: 'Direktur, Klinik MediQ',
-    avatar: 'AF',
-    avatarColor: '#10b981',
-    rating: 5,
-    text: 'Dashboard manajemen klinik yang mereka bangun benar-benar mengubah operasional kami. Efisiensi naik 60%, antrian lebih teratur, dan pasien lebih puas. Tim Nexora sangat profesional dan ahli.',
-  },
-  {
-    name: 'Rina Maharani',
-    role: 'Owner, Warung Digital',
-    avatar: 'RM',
-    avatarColor: '#f59e0b',
-    rating: 5,
-    text: 'Platform e-commerce kami dibangun dari nol dalam 3 minggu. Fitur multi-vendor, payment gateway, dan inventory system semua berjalan sempurna. Harga sangat worth it untuk kualitas yang didapat.',
-  },
-  {
-    name: 'Dian Pratiwi',
-    role: 'CMO, Kreatif Agency',
-    avatar: 'DP',
-    avatarColor: '#ec4899',
-    rating: 5,
-    text: 'Portfolio website kami sekarang adalah karya seni digital. Animasinya smooth, performanya tinggi, dan setiap klien yang melihat langsung terkesan. Nexora Studio benar-benar paham estetika.',
-  },
-  {
-    name: 'Hendra Wijaya',
-    role: 'CTO, LogiTrack',
-    avatar: 'HW',
-    avatarColor: '#7c5cfc',
-    rating: 5,
-    text: 'SaaS platform kami membutuhkan arsitektur yang solid dan scalable. Nexora delivered beyond expectation — kode bersih, dokumentasi lengkap, dan sistem yang sudah melayani 50+ perusahaan tanpa kendala.',
-  },
-]
+import { createServerClient } from '@/lib/supabase/server'
 
 function StarRating({ count }: { count: number }) {
   return (
@@ -63,7 +13,14 @@ function StarRating({ count }: { count: number }) {
   )
 }
 
-export default function TestimonialsSection() {
+export default async function TestimonialsSection() {
+  const supabase = createServerClient()
+  const { data: testimonials } = await supabase
+    .from('testimonials')
+    .select('*')
+    .eq('active', true)
+    .order('order_index')
+
   return (
     <section className="section" id="testimoni" aria-labelledby="testimonials-heading">
       <div className="container">
@@ -104,8 +61,8 @@ export default function TestimonialsSection() {
 
         {/* Grid */}
         <div className={styles.grid} role="list">
-          {TESTIMONIALS.map((t, i) => (
-            <article key={i} className={`card ${styles.card}`} role="listitem">
+          {testimonials?.map((t) => (
+            <article key={t.id} className={`card ${styles.card}`} role="listitem">
               <StarRating count={t.rating} />
               <blockquote className={styles.quote}>
                 <p className={`text-sm ${styles.quoteText}`}>"{t.text}"</p>
@@ -113,10 +70,10 @@ export default function TestimonialsSection() {
               <div className={styles.author}>
                 <div
                   className={styles.avatar}
-                  style={{ background: t.avatarColor }}
+                  style={{ background: t.avatar_color }}
                   aria-hidden="true"
                 >
-                  {t.avatar}
+                  {t.avatar_initials}
                 </div>
                 <div>
                   <div className={styles.authorName}>{t.name}</div>
